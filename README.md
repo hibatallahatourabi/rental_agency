@@ -28,7 +28,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=h2
 ```
 
 On the first start with an empty database the **data seeder** (`ma.uir.awd.seed.DataSeeder`) creates users, categories,
-equipment, 25 vehicles and about 1,900 completed rentals over 2 years, then the ML model is trained automatically
+equipment, 25 vehicles and well over 1,000 completed rentals over 2 years, then the ML model is trained automatically
 and saved to `data/late-risk-model.bin`. Startup takes a few extra seconds the first time.
 
 ### Demo logins
@@ -79,6 +79,9 @@ User <-> Reservation. Many-to-many: **Reservation <-> Equipment** (join table `r
 | Revenue | `GET /api/stats/revenue` | admin |
 | ML | `GET /api/ml/late-risk/{reservationId}`, `GET /api/ml/metrics`, `POST /api/ml/retrain` | agent / admin |
 
+## Tests
+`mvn test` runs unit tests: overlapping reservation refused, vehicle under maintenance refused, invoice with late days and VAT.
+
 ## Machine learning (short version; details in `docs/REPORT.md`)
 Classification: **will this rental end with a late return?** Shown to the agent at pick-up as a labelled prediction with the
 main factors. Trained from the rental history read through `RentalDao`, 80/20 split, logistic regression,
@@ -86,7 +89,7 @@ metrics (accuracy, precision, recall, F1, AUC) compared with a majority-class ba
 retraining button for the administrator.
 
 ## SQL schema
-Hibernate creates the schema (`spring.jpa.hibernate.ddl-auto=update`). To export it as a deliverable after the first run:
+A reference schema is in `docs/schema.sql`. Hibernate creates the same tables (`spring.jpa.hibernate.ddl-auto=update`). To export the real one after the first run:
 ```bash
 mysqldump -u root -p --no-data car_rental > docs/schema.sql
 ```

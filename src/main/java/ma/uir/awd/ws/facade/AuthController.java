@@ -47,7 +47,9 @@ public class AuthController {
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(auth);
         SecurityContextHolder.setContext(context);
-        request.getSession(true);                                         // session-based authentication
+        // session-based authentication; a fresh session id after login prevents session fixation
+        if (request.getSession(false) != null) request.changeSessionId();
+        else request.getSession(true);
         securityContextRepository.saveContext(context, request, response);
         return converter.toDto(userService.findByUsername(auth.getName()));
     }

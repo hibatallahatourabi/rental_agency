@@ -42,7 +42,7 @@ Used by the **agent at pick-up** (screen "Pick-ups", button "Late-return risk"):
 probability and the three main factors. The decision it supports: ask for a deposit, send a reminder, or prefer another vehicle.
 
 ### 5.2 Training data (why we need it and what we put in it)
-A new installation has no history, so `DataSeeder` generates 2 years of rentals (about 1,900) with **deliberate patterns**:
+A new installation has no history, so `DataSeeder` generates 2 years of rentals (well over 1,000; the exact number is printed in the start-up log) with **deliberate patterns**:
 seasonality (June-August, December: more rentals and more late returns), category effects (SUVs and minivans more in summer
 and more often late, luxury less), weekend effects (Friday pick-ups, weekend returns more often late), longer rentals
 more often late, last-minute bookings more often late, and hidden customer profiles (40% reliable, 40% average, 20% risky).
@@ -76,7 +76,7 @@ Fill in with the numbers shown in the application (administrator, "Late-return m
 | F1 (late) | <...> | 0.00 |
 | AUC | <...> | 0.50 |
 
-(In our simulation of the generator outside the application: F1 about 0.60 and AUC about 0.77 against F1 0 and AUC 0.5; check your own run.)
+(Take the numbers from your own run; do not invent them. The baseline always has F1 = 0 and AUC = 0.50.)
 Also paste the "What the model learned" chart: high season, weekend return, customer past late rate and Minivan/SUV should have
 positive weights and Luxury a negative one, which matches the patterns put in the generator.
 
@@ -93,5 +93,14 @@ chronological) split; the model should be retrained as real rentals accumulate.
 3. Agent opens Pick-ups, checks the risk, picks up with mileage and fuel. 4. Agent records a late return: invoice with late fees and VAT.
 5. Admin: revenue per month and category, change VAT, retrain the model, read the metrics.
 
-## 7. Conclusion
-<what worked, what you would improve>
+## 7. Known limits
+- Availability is counted by calendar day (the return day is still blocked), billing by 24-hour periods (return - pick-up); an early return does not reduce the price.
+- Maintenance blocks all future dates until the agent ends it (no planned end date stored).
+- CSRF protection is disabled (API used by our own pages with a session cookie); the session id is regenerated at login.
+- The late-return model is trained on synthetic data and should be retrained when real rentals accumulate.
+
+## 8. Conclusion
+We delivered the full rental cycle (reservation with conflict detection, pick-up, return, automatic invoice), three roles with
+secure authentication, a revenue dashboard and a machine-learning component integrated in the business layer. Possible next
+steps: CSRF tokens, a planned end date for maintenance, partial refunds on early return, chronological train/test split
+and a richer model (e.g. gradient boosting) once real data exists.
