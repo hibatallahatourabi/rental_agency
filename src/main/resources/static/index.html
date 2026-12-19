@@ -4,29 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Car Rental Agency</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <section id="auth" class="auth" hidden>
     <div class="auth-hero">
-      <h1>Car Rental Agency</h1>
-      <p>Fleet, reservations, pick-up and return, invoices. One counter, three roles.</p>
+      <div class="plate" aria-hidden="true"><span class="eu">MA</span><span class="num">20311 | A | 6</span></div>
+      <h1>Car rental<br>agency</h1>
+      <p>Fleet, bookings, pick-ups, returns and invoices.</p>
     </div>
     <div class="auth-card">
-      <div class="tabs"><button id="tabLogin" class="tab on">Sign in</button><button id="tabRegister" class="tab">Create customer account</button></div>
+      <div class="tabs"><button id="tabLogin" class="tab on">Sign in</button><button id="tabRegister" class="tab">New customer</button></div>
       <form id="loginForm" class="stack">
         <label>Username<input name="username" autocomplete="username" required></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
         <p class="err" id="loginErr"></p>
         <button class="primary" type="submit">Sign in</button>
-        <p class="hint">Demo logins: admin / admin123, agent1 / agent123, customer1 / customer123</p>
+        <p class="hint">Demo: admin / admin123, agent1 / agent123, customer1 / customer123</p>
       </form>
       <form id="registerForm" class="stack" hidden>
         <label>Full name<input name="fullName" required><span class="ferr" data-err="fullName"></span></label>
         <label>Username<input name="username" required><span class="ferr" data-err="username"></span></label>
         <label>Email<input name="email" type="email" required><span class="ferr" data-err="email"></span></label>
-        <label>Password (6 characters or more)<input name="password" type="password" required><span class="ferr" data-err="password"></span></label>
+        <label>Password, 6 characters or more<input name="password" type="password" required><span class="ferr" data-err="password"></span></label>
         <p class="err" id="registerErr"></p>
         <button class="primary" type="submit">Create account</button>
       </form>
@@ -34,11 +35,11 @@
   </section>
 
   <div id="app" class="app" hidden>
-    <aside class="side">
-      <div class="brand">Car Rental<small>Agency</small></div>
+    <header class="top">
+      <div class="brand"><i></i>Car Rental Agency</div>
+      <div class="who"><span><strong id="whoName"></strong> <span id="whoRole" class="role"></span></span><button id="logout" class="ghost sm">Sign out</button></div>
       <nav id="nav"></nav>
-      <div class="who"><strong id="whoName"></strong><span id="whoRole" class="muted"></span><button id="logout" class="ghost">Sign out</button></div>
-    </aside>
+    </header>
     <main id="main"></main>
   </div>
 
